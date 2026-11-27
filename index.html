@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J&E Enderezado y Pintura</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#f6f6f6;color:#111}
+header{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:3px solid #7a0f1e}
+.logo b{font-size:19px}
+.logo span{font-size:12px;color:#666}
+.menu-btn{background:#7a0f1e;color:#fff;border:0;padding:10px 14px;border-radius:12px;font-size:20px;cursor:pointer}
+.menu{position:fixed;top:78px;right:12px;background:#111;border-radius:16px;padding:10px;width:200px;display:none;z-index:20}
+.menu a{display:block;background:#fff;color:#111;text-decoration:none;padding:12px;border-radius:12px;margin-bottom:8px;font-weight:bold}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+label{display:block;font-weight:bold;margin:12px 0 5px;font-size:14px}
+input,textarea{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:12px;font-size:16px}
+textarea{min-height:90px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:14px}
+.btn-green{background:#25D366;color:#fff}
+.btn-black{background:#111;color:#fff;margin-top:10px}
+.small{text-align:center;color:#777;font-size:13px;margin-top:12px}
+h2{margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;cursor:pointer}
+.section{display:none}
+.section.active{display:block}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50}
+.lightbox img{max-width:92%;max-height:88%;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><img src="logo.jpg" alt="J&E"><div><b>J&E Enderezado y Pintura</b><br><span>Horario 9 a 6 - Por cita</span></div></div>
+<button class="menu-btn" onclick="var m=document.getElementById('menu');m.style.display=m.style.display==='block'?'none':'block'">☰</button>
+</header>
+<div class="menu" id="menu">
+<a href="#" onclick="show('inicio');return false;">INICIO</a>
+<a href="#" onclick="show('antes');return false;">ANTES</a>
+<a href="#" onclick="show('despues');return false;">DESPUES</a>
+</div>
+<main>
+<div id="inicio" class="section active">
+<div class="card">
+<h1>Cotizar Trabajo</h1>
+<p>Llena tus datos y te mandamos directo al WhatsApp de J&E.</p>
+<label>Nombre</label><input id="nombre" placeholder="Tu nombre">
+<label>Numero de telefono</label><input id="telefono" placeholder="Tu numero">
+<label>Modelo del carro</label><input id="modelo" placeholder="Ej: Silverado 2015">
+<label>Que quieres cotizar?</label><textarea id="mensaje" placeholder="Ej: Pintura completa, golpe en puerta, pulido"></textarea>
+<button class="btn btn-green" onclick="cotizar()">Enviar Cotizacion por WhatsApp</button>
+<button class="btn btn-black" onclick="mensajeDirecto()">Mandar Mensaje</button>
+<p class="small">Al enviar se abre directo el chat de WhatsApp del 625 111 2443</p>
+</div>
+</div>
+<div id="antes" class="section"><h2>ANTES</h2><div class="grid" id="gridAntes"></div></div>
+<div id="despues" class="section"><h2>DESPUES</h2><div class="grid" id="gridDespues"></div></div>
+<p class="small">J&E Enderezado y Pintura - Horario 9 AM a 6 PM - Sin direccion, trabajamos por cita</p>
+</main>
+<div class="lightbox" id="lightbox" onclick="this.style.display='none'"><img id="lightImg"></div>
+<script>
+var antes=[]; for(var i=1;i<=9;i++){ antes.push('antes-'+i+'.jpg'); }
+var despues=[]; for(var i=1;i<=6;i++){ despues.push('despues-'+i+'.jpg'); }
+function render(arr,el){ document.getElementById(el).innerHTML=arr.map(function(s){ return '<img src="'+s+'" onclick="openImg(\''+s+'\')">'; }).join(''); }
+render(antes,'gridAntes'); render(despues,'gridDespues');
+function show(id){ document.querySelectorAll('.section').forEach(function(s){ s.classList.remove('active'); }); document.getElementById(id).classList.add('active'); document.getElementById('menu').style.display='none'; window.scrollTo(0,0); }
+function openImg(s){ document.getElementById('lightImg').src=s; document.getElementById('lightbox').style.display='flex'; }
+function cotizar(){
+var n=document.getElementById('nombre').value.trim();
+var t=document.getElementById('telefono').value.trim();
+var m=document.getElementById('modelo').value.trim();
+var q=document.getElementById('mensaje').value.trim();
+if(!n||!t||!m||!q){ alert('Llena todos los campos para cotizar'); return; }
+var texto='Hola J&E, quiero cotizar un trabajo:\n\nNombre: '+n+'\nTelefono: '+t+'\nModelo del carro: '+m+'\nQue quiere cotizar: '+q;
+window.location.href='https://wa.me/526251112443?text='+encodeURIComponent(texto);
+}
+function mensajeDirecto(){ window.location.href='https://wa.me/526251112443?text='+encodeURIComponent('Hola J&E, tengo una pregunta'); }
+</script>
+</body>
+</html>
